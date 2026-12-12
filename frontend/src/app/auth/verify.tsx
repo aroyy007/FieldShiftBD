@@ -11,6 +11,7 @@ import {
   View
 } from 'react-native';
 import { useHydrationSafeWindowDimensions } from '../../hooks/useHydrationSafeWindowDimensions';
+import { FarmScene } from '../../components/farm-scene';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Href, useLocalSearchParams, useRouter } from 'expo-router';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -123,6 +124,9 @@ export default function VerifyPhone() {
               </View>
             </View>
           </View>
+
+          <View style={{ borderRadius: 24, overflow: 'hidden', marginTop: 8, marginBottom: 12 }}><FarmScene variant="banner" /></View>
+
 
           <View style={[styles.intro, compact && styles.compactIntro, tiny && styles.tinyIntro]}>
             <Text

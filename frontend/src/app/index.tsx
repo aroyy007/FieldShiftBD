@@ -1,7 +1,6 @@
 import { ENGLISH_FONT_FAMILY } from '@/theme/fonts';
 import { useEffect, useState } from 'react';
 import {
-  Image,
   Platform,
   Pressable,
   ScrollView,
@@ -12,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Href, useRouter } from 'expo-router';
 import { useAppContext } from '../context/AppProvider';
+import { FarmScene } from '../components/farm-scene';
 import { ArrowRightIcon, BrandPlantIcon, FeatureIcon } from '../components/icons';
 import type { FeatureIconName } from '../components/icons';
 
@@ -103,7 +103,7 @@ export default function Index() {
             </View>
 
             <View style={styles.photoFrame}>
-              <Image source={require('../../assets/images/landing-farmer.png')} style={styles.photo} resizeMode="cover" />
+              <FarmScene variant="hero" />
             </View>
 
             <View style={styles.featureRow}>
@@ -277,10 +277,9 @@ const styles = StyleSheet.create({
   },
   photoFrame: {
     width: '100%',
-    aspectRatio: 864 / 513,
     overflow: 'hidden',
-    borderRadius: 22,
-    backgroundColor: '#e8ecda',
+    borderRadius: 28,
+    backgroundColor: '#e3f4fc',
   },
   photo: {
     width: '100%',
@@ -316,9 +315,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   primaryButton: {
-    height: 47,
-    borderRadius: 25,
-    backgroundColor: GREEN,
+    height: 54,
+    borderRadius: 27,
+    backgroundColor: '#f7941d',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
@@ -332,10 +331,10 @@ const styles = StyleSheet.create({
   },
   arrowBubble: {
     position: 'absolute',
-    right: 6,
-    top: 4,
-    width: 39,
-    height: 39,
+    right: 7,
+    top: 7,
+    width: 40,
+    height: 40,
     borderRadius: 20,
     backgroundColor: '#fffef9',
     alignItems: 'center',

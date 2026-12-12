@@ -205,7 +205,7 @@ The root `.env.example` is configured for Docker Compose, where the backend
 uses `DB_HOST=db` and `DB_PORT=5432`. For a backend process running on the host,
 copy `backend/.env.example` to `backend/.env` and point `DB_HOST`, `DB_PORT`,
 and `DATABASE_URL` at the local database; the Compose database is published on
-`127.0.0.1:5433`. The default `GEMINI_MODEL` is `gemini-3.8-flash` and the
+`127.0.0.1:5433`. The default `GEMINI_MODEL` is `gemini-3.5-flash` and the
 request timeout is configurable with `GEMINI_TIMEOUT_SECONDS`.
 
 The threshold defaults to 0.70 and can be changed with

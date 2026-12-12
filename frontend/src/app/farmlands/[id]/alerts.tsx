@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   segmentText: { color: MUTED, fontSize: 12, lineHeight: 16, textAlign: 'center' },
   segmentTextSelected: { color: PAPER, fontWeight: '600' },
   cards: { gap: 7 },
-  alertCard: { minHeight: 82, borderRadius: 14, padding: 8, flexDirection: 'row', alignItems: 'center', gap: 8, overflow: 'hidden', backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  alertCard: { minHeight: 82, borderRadius: 20, padding: 8, flexDirection: 'row', alignItems: 'center', gap: 8, overflow: 'hidden', backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   rainCard: { minHeight: 96, backgroundColor: '#e0f0f5', borderColor: '#d8e9ed' },
   spotCard: { minHeight: 88 },
   resolvedCard: { minHeight: 70 },

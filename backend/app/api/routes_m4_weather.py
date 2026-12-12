@@ -18,6 +18,7 @@ migration are in place; the result objects already carry everything needed.
 
 from __future__ import annotations
 
+import dataclasses
 import uuid
 from datetime import date
 from typing import Any
@@ -37,6 +38,10 @@ from app.schemas.weather import (
     WeatherAssessmentOut,
 )
 from app.services import mock_farm_state
+from sqlalchemy import select
+
+from app.models.core import Farmland
+from app.services.earth_observation.field_conditions import district_centre, fetch_field_conditions
 from app.services.weather_providers import WeatherProviderError, fetch_weather
 from app.services.weather_suppression import SuppressionResult, run_suppression
 
@@ -52,10 +57,17 @@ def _get_weather_farm(
     if farm is None:
         raise HTTPException(status_code=404, detail="Farmland not found")
     if farm.latitude is None or farm.longitude is None:
-        raise HTTPException(
-            status_code=422,
-            detail="Farmland coordinates are required for a weather assessment.",
-        )
+        # No saved pin: fall back to the district's label point so the farmer
+        # still gets weather. Rain and heat events are regional, so this is a
+        # reasonable basis; saving the farm location makes it exact.
+        farmland = db.scalar(select(Farmland).where(Farmland.id == farmland_id))
+        centre = district_centre(farmland.district if farmland else None)
+        if centre is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Farmland coordinates are required for a weather assessment.",
+            )
+        farm = dataclasses.replace(farm, latitude=centre[0], longitude=centre[1])
     return farm
 
 
@@ -207,3 +219,35 @@ def get_raw_weather(
         return fetch_weather(farm.latitude, farm.longitude)
     except WeatherProviderError as exc:
         raise HTTPException(status_code=502, detail=f"weather providers failed: {exc}") from exc
+
+
+@router.get("/field-conditions/{farmland_id}")
+def get_field_conditions(
+    farmland_id: uuid.UUID, db: DbSession, farmer_id: CurrentFarmerId
+) -> dict[str, Any]:
+    """Soil wetness (NASA POWER) and NDVI greenness (NASA MODIS) for the farm.
+
+    Uses the saved pin when there is one, otherwise the district's label point
+    (``location_basis`` says which). Each source is wrapped in
+    ``{"state": "available" | "unavailable", ...}`` so one upstream outage never
+    hides the other. Context only: it does not feed the rotation order or alerts.
+    """
+    farmland = db.scalar(
+        select(Farmland).where(Farmland.id == farmland_id, Farmland.farmer_id == farmer_id)
+    )
+    if farmland is None:
+        raise HTTPException(status_code=404, detail="Farmland not found")
+    if farmland.latitude is not None and farmland.longitude is not None:
+        lat, lon, basis = float(farmland.latitude), float(farmland.longitude), "farm_pin"
+    else:
+        centre = district_centre(farmland.district)
+        if centre is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Choose the farm's district or save its location to see field conditions.",
+            )
+        (lat, lon), basis = centre, "district_centre"
+    result = fetch_field_conditions(lat, lon)
+    result["location_basis"] = basis
+    result["district"] = farmland.district
+    return result

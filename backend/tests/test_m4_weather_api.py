@@ -121,3 +121,20 @@ def test_weather_assessment_suppresses_work_for_a_cancelled_task(client_and_farm
     assert response.status_code == 200
     assert response.json()["alerts"] == []
     assert response.json()["suppressed_events"][0]["event_type"] == "heavy_rain"
+
+
+def test_weather_assessment_falls_back_to_district_centre_without_a_pin(client_and_farm, monkeypatch):
+    client, farmland_id, _, _ = client_and_farm
+    assert client.patch(f"/farmlands/{farmland_id}", json={"district": "Rajshahi"}).status_code == 200
+    seen = []
+
+    def fake_fetch_weather(latitude, longitude):
+        seen.append((latitude, longitude))
+        return {"coordinates": {"latitude": latitude, "longitude": longitude},
+                "forecast": {"state": "unavailable", "reason": "test"},
+                "nasa_power": {"state": "unavailable", "reason": "test"}}
+
+    monkeypatch.setattr(routes_m4_weather, "fetch_weather", fake_fetch_weather)
+    response = client.get(f"/weather/assessment/{farmland_id}")
+    assert response.status_code == 200
+    assert seen == [(24.495, 88.71)]

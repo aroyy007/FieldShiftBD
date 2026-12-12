@@ -1,0 +1,261 @@
+{
+ "source": "District label points from the frontend map (geoBoundaries ADM2, CC BY 3.0 IGO), inverted to lat/lon. Orientation only; used when a farm has no saved pin.",
+ "districts": {
+  "Bagerhat": {
+   "latitude": 22.315,
+   "longitude": 89.73
+  },
+  "Bandarban": {
+   "latitude": 21.71,
+   "longitude": 92.252
+  },
+  "Barguna": {
+   "latitude": 22.161,
+   "longitude": 90.143
+  },
+  "Barishal": {
+   "latitude": 22.78,
+   "longitude": 90.339
+  },
+  "Bhola": {
+   "latitude": 22.411,
+   "longitude": 90.697
+  },
+  "Bogura": {
+   "latitude": 24.796,
+   "longitude": 89.285
+  },
+  "Brahmanbaria": {
+   "latitude": 23.927,
+   "longitude": 91.126
+  },
+  "Chandpur": {
+   "latitude": 23.268,
+   "longitude": 90.792
+  },
+  "Chapai Nawabganj": {
+   "latitude": 24.793,
+   "longitude": 88.341
+  },
+  "Chattogram": {
+   "latitude": 22.412,
+   "longitude": 91.878
+  },
+  "Chuadanga": {
+   "latitude": 23.55,
+   "longitude": 88.825
+  },
+  "Cox's Bazar": {
+   "latitude": 21.556,
+   "longitude": 92.073
+  },
+  "Cumilla": {
+   "latitude": 23.446,
+   "longitude": 91.021
+  },
+  "Dhaka": {
+   "latitude": 23.83,
+   "longitude": 90.212
+  },
+  "Dinajpur": {
+   "latitude": 25.582,
+   "longitude": 88.842
+  },
+  "Faridpur": {
+   "latitude": 23.456,
+   "longitude": 89.802
+  },
+  "Feni": {
+   "latitude": 23.013,
+   "longitude": 91.401
+  },
+  "Gaibandha": {
+   "latitude": 25.315,
+   "longitude": 89.447
+  },
+  "Gazipur": {
+   "latitude": 24.068,
+   "longitude": 90.405
+  },
+  "Gopalganj": {
+   "latitude": 23.147,
+   "longitude": 89.915
+  },
+  "Habiganj": {
+   "latitude": 24.343,
+   "longitude": 91.421
+  },
+  "Jamalpur": {
+   "latitude": 24.934,
+   "longitude": 89.897
+  },
+  "Jashore": {
+   "latitude": 23.115,
+   "longitude": 89.14
+  },
+  "Jhalakathi": {
+   "latitude": 22.57,
+   "longitude": 90.172
+  },
+  "Jhenaidah": {
+   "latitude": 23.443,
+   "longitude": 89.027
+  },
+  "Joypurhat": {
+   "latitude": 25.079,
+   "longitude": 89.079
+  },
+  "Khagrachari": {
+   "latitude": 23.2,
+   "longitude": 91.874
+  },
+  "Khulna": {
+   "latitude": 22.384,
+   "longitude": 89.437
+  },
+  "Kishoreganj": {
+   "latitude": 24.428,
+   "longitude": 90.936
+  },
+  "Kurigram": {
+   "latitude": 25.921,
+   "longitude": 89.65
+  },
+  "Kushtia": {
+   "latitude": 23.891,
+   "longitude": 89.031
+  },
+  "Lakshmipur": {
+   "latitude": 22.967,
+   "longitude": 90.885
+  },
+  "Lalmonirhat": {
+   "latitude": 26.164,
+   "longitude": 89.174
+  },
+  "Madaripur": {
+   "latitude": 23.206,
+   "longitude": 90.159
+  },
+  "Magura": {
+   "latitude": 23.425,
+   "longitude": 89.402
+  },
+  "Manikganj": {
+   "latitude": 23.88,
+   "longitude": 89.983
+  },
+  "Meherpur": {
+   "latitude": 23.793,
+   "longitude": 88.68
+  },
+  "Moulvibazar": {
+   "latitude": 24.441,
+   "longitude": 91.924
+  },
+  "Munshiganj": {
+   "latitude": 23.534,
+   "longitude": 90.451
+  },
+  "Mymensingh": {
+   "latitude": 24.746,
+   "longitude": 90.472
+  },
+  "Naogaon": {
+   "latitude": 24.865,
+   "longitude": 88.767
+  },
+  "Narail": {
+   "latitude": 23.13,
+   "longitude": 89.57
+  },
+  "Narayanganj": {
+   "latitude": 23.766,
+   "longitude": 90.58
+  },
+  "Narsingdi": {
+   "latitude": 23.973,
+   "longitude": 90.731
+  },
+  "Natore": {
+   "latitude": 24.429,
+   "longitude": 89.089
+  },
+  "Netrokona": {
+   "latitude": 24.897,
+   "longitude": 90.842
+  },
+  "Nilphamari": {
+   "latitude": 25.998,
+   "longitude": 88.931
+  },
+  "Noakhali": {
+   "latitude": 22.738,
+   "longitude": 91.124
+  },
+  "Pabna": {
+   "latitude": 24.119,
+   "longitude": 89.377
+  },
+  "Panchagarh": {
+   "latitude": 26.313,
+   "longitude": 88.56
+  },
+  "Patuakhali": {
+   "latitude": 22.153,
+   "longitude": 90.356
+  },
+  "Pirojpur": {
+   "latitude": 22.555,
+   "longitude": 90.017
+  },
+  "Rajbari": {
+   "latitude": 23.692,
+   "longitude": 89.563
+  },
+  "Rajshahi": {
+   "latitude": 24.495,
+   "longitude": 88.71
+  },
+  "Rangamati": {
+   "latitude": 22.824,
+   "longitude": 92.343
+  },
+  "Rangpur": {
+   "latitude": 25.611,
+   "longitude": 89.219
+  },
+  "Satkhira": {
+   "latitude": 22.333,
+   "longitude": 89.145
+  },
+  "Shariatpur": {
+   "latitude": 23.247,
+   "longitude": 90.39
+  },
+  "Sherpur": {
+   "latitude": 25.071,
+   "longitude": 90.088
+  },
+  "Sirajganj": {
+   "latitude": 24.422,
+   "longitude": 89.545
+  },
+  "Sunamganj": {
+   "latitude": 24.897,
+   "longitude": 91.373
+  },
+  "Sylhet": {
+   "latitude": 24.912,
+   "longitude": 91.977
+  },
+  "Tangail": {
+   "latitude": 24.342,
+   "longitude": 89.991
+  },
+  "Thakurgaon": {
+   "latitude": 25.97,
+   "longitude": 88.362
+  }
+ }
+}

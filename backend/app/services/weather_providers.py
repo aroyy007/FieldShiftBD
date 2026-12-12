@@ -69,7 +69,7 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def _http_json(url: str) -> dict[str, Any]:
+def _http_json(url: str, timeout: float = _HTTP_TIMEOUT_SECONDS) -> dict[str, Any]:
     """GET ``url`` and parse JSON, raising :class:`WeatherProviderError`.
 
     Framework-free: uses urllib so the services layer has no web dependency.
@@ -78,7 +78,7 @@ def _http_json(url: str) -> dict[str, Any]:
         raise WeatherProviderError("offline_mode", "outbound weather requests are disabled")
     request = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
     try:
-        with urllib.request.urlopen(request, timeout=_HTTP_TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             if response.status != 200:
                 raise WeatherProviderError(
                     "http_error",

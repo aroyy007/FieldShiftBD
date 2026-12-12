@@ -32,7 +32,7 @@ type FarmCardData = {
 };
 
 export default function ManageFarmlands() {
-  const { farmlands, dataLoading, refreshProfile } = useAppContext();
+  const { farmlands, dataLoading, refreshProfile, user } = useAppContext();
   const router = useRouter();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FarmFilter>('All');
@@ -73,7 +73,7 @@ export default function ManageFarmlands() {
   };
 
   const openFarm = (farmId: string | null, name: string, acreage: string) => {
-    if (farmId) router.push(`/farmlands/${farmId}/chat` as Href);
+    if (farmId) router.push(`/farmlands/${farmId}` as Href);
     else addFarm(name, acreage.replace(' acres', ''));
   };
 
@@ -87,6 +87,10 @@ export default function ManageFarmlands() {
           actionIcon="plus"
           onAction={() => addFarm()}
         />
+        <View style={styles.greetBar}>
+          <Text style={styles.sceneHi}>Hi, welcome back</Text>
+          <Text numberOfLines={1} style={styles.sceneName}>{user?.name ?? 'Farmer'}</Text>
+        </View>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={dataLoading} onRefresh={refresh} tintColor={GREEN} />}>
           <View style={styles.summaryCard}>
             <View style={styles.summaryItem}>
@@ -195,10 +199,13 @@ export default function ManageFarmlands() {
 }
 
 const styles = StyleSheet.create({
+  greetBar: { marginHorizontal: 14, marginBottom: 6, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 22, backgroundColor: '#07543a' },
+  sceneHi: { color: '#ffffff', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 12, lineHeight: 15 },
+  sceneName: { color: '#ffffff', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 20, lineHeight: 25, fontWeight: '700' },
   safe: { flex: 1, backgroundColor: PAPER },
   screen: { flex: 1, backgroundColor: PAPER },
   scrollContent: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 10 },
-  summaryCard: { minHeight: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 7, borderRadius: 14, backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  summaryCard: { minHeight: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 7, borderRadius: 20, backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   summaryItem: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
   summaryIcon: { width: 38, height: 38, flexShrink: 0, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#e9f2e5' },
   attentionIcon: { backgroundColor: '#fff0dc' },
@@ -216,7 +223,7 @@ const styles = StyleSheet.create({
   segmentText: { color: MUTED, fontSize: 11, lineHeight: 14, textAlign: 'center' },
   segmentTextSelected: { color: PAPER, fontWeight: '600' },
   farmCards: { gap: 7 },
-  farmCard: { minHeight: 118, flexDirection: 'row', alignItems: 'stretch', gap: 8, padding: 7, borderRadius: 14, backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  farmCard: { minHeight: 118, flexDirection: 'row', alignItems: 'stretch', gap: 8, padding: 7, borderRadius: 20, backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   featuredCard: { minHeight: 146 },
   farmImage: { width: 102, height: 104, alignSelf: 'center', flexShrink: 0, borderRadius: 9, backgroundColor: '#e8e6dd' },
   featuredImage: { width: 110, height: 132 },
@@ -253,7 +260,7 @@ const styles = StyleSheet.create({
   emptyText: { paddingVertical: 24, color: MUTED, fontSize: 13, textAlign: 'center' },
   quickTitle: { color: INK, fontFamily: ENGLISH_FONT_FAMILY, fontSize: 22, lineHeight: 27, fontWeight: '700', marginTop: 7, marginBottom: 4 },
   quickActions: { flexDirection: 'row', gap: 7 },
-  quickCard: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 7, borderRadius: 13, backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  quickCard: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 7, borderRadius: 19, backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   quickIcon: { width: 34, height: 34, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 22, backgroundColor: '#e9f2e5' },
   quickCopy: { flex: 1, minWidth: 0 },
   quickName: { color: INK, fontSize: 12, lineHeight: 15, fontWeight: '700' },

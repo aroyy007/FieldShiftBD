@@ -32,6 +32,7 @@ export function FarmPageHeader({
   const router = useRouter();
 
   return (
+    <View>
     <View style={[styles.header, subtitleLines === 2 && styles.headerTall]}>
       <Pressable
         accessibilityRole="button"
@@ -53,6 +54,7 @@ export function FarmPageHeader({
       >
         <FarmChromeIcon name={actionIcon} size={22} color={GREEN} />
       </Pressable>
+    </View>
     </View>
   );
 }

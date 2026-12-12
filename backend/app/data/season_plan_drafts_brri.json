@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "description": "Season-plan DRAFTS derived from BRRI Rice Profile references. Not approved, not read by the season-plan service, and missing growth stages by design. See scripts/export_season_plan_drafts.py for the review steps.",
+  "default_review_status": "in_review",
+  "records": [
+    {
+      "key": "brri-season-plan-draft-bd-rice-brri-dhan80-aman-reference-v1",
+      "category": "season_plan_draft",
+      "region_code": "BD",
+      "crop_id": null,
+      "crop_variety_id": null,
+      "source_name": "BRRI Rice Profile — BRRI dhan80",
+      "source_reference": "https://riceprofile.brri.gov.bd/varieties/90",
+      "effective_from": null,
+      "effective_to": null,
+      "review_status": "in_review",
+      "content": {
+        "knowledge_type": "season_plan_draft",
+        "farmer_facing": false,
+        "language": "en",
+        "title": "BRRI dhan80 (Aman) season-plan draft",
+        "crop_name": "Rice",
+        "variety_name": "BRRI dhan80",
+        "season_code": "aman",
+        "published_scope_en": "Generally almost all regions of Bangladesh; high and medium-high land; rainfed transplanted Aman.",
+        "source_events": {
+          "seedbed_window": {
+            "start": "07-05",
+            "end": "07-25"
+          },
+          "transplanting_window": {
+            "start": "07-30",
+            "end": "08-20"
+          },
+          "seedling_age_days": {
+            "min": 25,
+            "max": 30
+          },
+          "harvest_window": {
+            "start": "11-11",
+            "end": "11-30"
+          },
+          "reported_life_duration_days": 130,
+          "duration_reference_event": "not_stated"
+        },
+        "care_references": [
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 12,
+              "max": 15
+            },
+            "condition_en": "One manual-weeding option; do not combine all alternative weed-control practices as mandatory tasks.",
+            "detail_en": "First manual weeding window.",
+            "detail_bn": "চারা রোপণের 12–15 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।"
+          },
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 30,
+              "max": 35
+            },
+            "condition_en": "Manual-weeding option.",
+            "detail_en": "Second manual weeding window.",
+            "detail_bn": "চারা রোপণের 30–35 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।"
+          },
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 40,
+              "max": 45
+            },
+            "condition_en": "Only if needed.",
+            "detail_en": "Optional additional manual weeding.",
+            "detail_bn": "চারা রোপণের 40–45 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "প্রয়োজন হলে"
+          },
+          {
+            "kind": "supplemental_irrigation",
+            "timing_basis": "observed_conditions",
+            "day_range": null,
+            "condition_en": "Rain is insufficient for timely transplanting, or drought occurs between booting and milk stages.",
+            "detail_en": "The page gives conditional supplemental-irrigation guidance, not a daily schedule or a field water amount.",
+            "condition_bn": "সময়মতো চারা রোপণের জন্য পর্যাপ্ত বৃষ্টি না হলে, অথবা কাইচথোড় থেকে দুধ অবস্থার মধ্যে অনাবৃষ্টিজনিত খরা দেখা দিলে।",
+            "detail_bn": "উৎসে শর্তসাপেক্ষ সম্পূরক সেচের কথা আছে; প্রতিদিনের সূচি বা এই জমির পানির পরিমাণ নির্ধারণ করা নেই।"
+          }
+        ],
+        "excluded_ambiguities": [
+          "Fertilizer line contains more nutrient labels than numeric entries; no dose imported.",
+          "No dated full phenological-stage sequence, GDD target, cap, or NASA onset-shift rule is stated."
+        ],
+        "growth_stages": [],
+        "stage_definition_required": true,
+        "review_requirements": [
+          "An agronomist defines growth stages (name, sequence, start_day, end_day); the BRRI source does not.",
+          "Bind crop_id and crop_variety_id (generated when reference data is imported).",
+          "Confirm the planting and harvest windows against the BRRI page; accessed dates are recorded below.",
+          "Confirm no alternative weed-control option becomes a mandatory task (see each care_reference condition).",
+          "Re-categorise from season_plan_draft to season_plan and record reviewed_by and reviewed_at."
+        ],
+        "source_claims": [
+          {
+            "claim": "Published windows, seedling age, duration and care timing for this variety.",
+            "evidence": [
+              {
+                "url": "https://riceprofile.brri.gov.bd/varieties/90",
+                "accessed_on": "2026-11-01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "brri-season-plan-draft-bd-rice-brri-dhan100-boro-reference-v1",
+      "category": "season_plan_draft",
+      "region_code": "BD",
+      "crop_id": null,
+      "crop_variety_id": null,
+      "source_name": "BRRI Rice Profile — BRRI dhan100",
+      "source_reference": "https://riceprofile.brri.gov.bd/varieties/107",
+      "effective_from": null,
+      "effective_to": null,
+      "review_status": "in_review",
+      "content": {
+        "knowledge_type": "season_plan_draft",
+        "farmer_facing": false,
+        "language": "en",
+        "title": "BRRI dhan100 (Boro) season-plan draft",
+        "crop_name": "Rice",
+        "variety_name": "BRRI dhan100",
+        "season_code": "boro",
+        "published_scope_en": "Generally almost all regions of Bangladesh; irrigated high, medium-high and medium-low land. Sowing and transplanting windows vary by agro-region and ecosystem.",
+        "source_events": {
+          "seedbed_window": {
+            "start": "11-15",
+            "end": "11-29"
+          },
+          "transplanting_window": {
+            "start": "12-20",
+            "end": "01-10"
+          },
+          "seedling_age_days": {
+            "min": 35,
+            "max": 40
+          },
+          "harvest_window": {
+            "start": "04-13",
+            "end": "04-28"
+          },
+          "reported_life_duration_days": 148,
+          "duration_reference_event": "not_stated"
+        },
+        "care_references": [
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 12,
+              "max": 15
+            },
+            "condition_en": "One manual-weeding option; alternative practices are not cumulative requirements.",
+            "detail_en": "First manual weeding window.",
+            "detail_bn": "চারা রোপণের 12–15 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।"
+          },
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 30,
+              "max": 35
+            },
+            "condition_en": "Manual-weeding option.",
+            "detail_en": "Second manual weeding window.",
+            "detail_bn": "চারা রোপণের 30–35 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।"
+          },
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 40,
+              "max": 45
+            },
+            "condition_en": "Only if needed.",
+            "detail_en": "Optional additional manual weeding.",
+            "detail_bn": "চারা রোপণের 40–45 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "প্রয়োজন হলে"
+          },
+          {
+            "kind": "irrigation_reference",
+            "timing_basis": "observed_stage",
+            "day_range": null,
+            "condition_en": "Stage and local water observations must be confirmed.",
+            "detail_en": "The page describes AWD from 15 days after transplanting until booting, standing water from booting through full flowering, and stopping/draining 10–15 days before maturity depending on location. It supplies no field water-depth threshold or fixed stage dates.",
+            "condition_bn": "ফসলের ধাপ ও স্থানীয় পানির অবস্থা যাচাই করতে হবে।",
+            "detail_bn": "উৎসে রোপণের ১৫ দিন পর থেকে কাইচথোড় পর্যন্ত এডব্লিউডি সেচ, কাইচথোড় থেকে পুরো ফুল আসা পর্যন্ত দাঁড়ানো পানি, এবং স্থানভেদে পাকার ১০–১৫ দিন আগে সেচ বন্ধ ও পানি বের করার কথা আছে। নির্দিষ্ট ধাপের তারিখ বা পানির গভীরতার সীমা দেওয়া নেই।"
+          }
+        ],
+        "excluded_ambiguities": [
+          "Do not treat this irrigated Boro calendar as a rain-onset-limited planting rule.",
+          "No cultivar-specific GDD parameters, complete dated stages, or NASA climate-shift policy established."
+        ],
+        "growth_stages": [],
+        "stage_definition_required": true,
+        "review_requirements": [
+          "An agronomist defines growth stages (name, sequence, start_day, end_day); the BRRI source does not.",
+          "Bind crop_id and crop_variety_id (generated when reference data is imported).",
+          "Confirm the planting and harvest windows against the BRRI page; accessed dates are recorded below.",
+          "Confirm no alternative weed-control option becomes a mandatory task (see each care_reference condition).",
+          "Re-categorise from season_plan_draft to season_plan and record reviewed_by and reviewed_at."
+        ],
+        "source_claims": [
+          {
+            "claim": "Published windows, seedling age, duration and care timing for this variety.",
+            "evidence": [
+              {
+                "url": "https://riceprofile.brri.gov.bd/varieties/107",
+                "accessed_on": "2026-11-01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "brri-season-plan-draft-bd-rice-brri-dhan48-aus-reference-v1",
+      "category": "season_plan_draft",
+      "region_code": "BD",
+      "crop_id": null,
+      "crop_variety_id": null,
+      "source_name": "BRRI Rice Profile — BRRI dhan48",
+      "source_reference": "https://riceprofile.brri.gov.bd/varieties/2",
+      "effective_from": null,
+      "effective_to": null,
+      "review_status": "in_review",
+      "content": {
+        "knowledge_type": "season_plan_draft",
+        "farmer_facing": false,
+        "language": "en",
+        "title": "BRRI dhan48 (Aus) season-plan draft",
+        "crop_name": "Rice",
+        "variety_name": "BRRI dhan48",
+        "season_code": "aus",
+        "published_scope_en": "Medium-high to medium-low land; generally Bangladesh regions excluding drought-prone areas; transplanted Aus.",
+        "source_events": {
+          "seedbed_window": {
+            "start": "04-15",
+            "end": "04-30"
+          },
+          "transplanting_window": {
+            "start": "05-01",
+            "end": "05-15"
+          },
+          "seedling_age_days": {
+            "min": 15,
+            "max": 20
+          },
+          "harvest_window": {
+            "start": "08-14",
+            "end": "09-04"
+          },
+          "reported_life_duration_days": 110,
+          "duration_reference_event": "not_stated"
+        },
+        "care_references": [
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 12,
+              "max": 15
+            },
+            "condition_en": "Manual-weeding option.",
+            "detail_en": "First manual weeding window; the ambiguous second manual window is excluded.",
+            "detail_bn": "চারা রোপণের 12–15 দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।"
+          },
+          {
+            "kind": "supplemental_irrigation",
+            "timing_basis": "observed_conditions",
+            "day_range": null,
+            "condition_en": "Rain is insufficient for timely land preparation/transplanting, or rain is absent during vegetative growth.",
+            "detail_en": "The source describes conditional supplemental irrigation; it does not establish a daily field irrigation schedule.",
+            "condition_bn": "সময়মতো জমি তৈরি ও চারা রোপণের জন্য পর্যাপ্ত বৃষ্টি না হলে, অথবা অঙ্গজ বৃদ্ধি পর্যায়ে বৃষ্টি না হলে।",
+            "detail_bn": "উৎসে শর্তসাপেক্ষ সম্পূরক সেচের কথা আছে; এই জমির প্রতিদিনের সেচসূচি নির্ধারণ করা নেই।"
+          }
+        ],
+        "excluded_ambiguities": [
+          "Second manual-weeding window is printed as 30–30 days; excluded pending clarification.",
+          "Reported life duration has no explicit reference event; do not derive operational harvest dates by adding it to transplanting.",
+          "No cultivar-specific GDD parameters, complete dated stages, or NASA climate-shift policy established."
+        ],
+        "growth_stages": [],
+        "stage_definition_required": true,
+        "review_requirements": [
+          "An agronomist defines growth stages (name, sequence, start_day, end_day); the BRRI source does not.",
+          "Bind crop_id and crop_variety_id (generated when reference data is imported).",
+          "Confirm the planting and harvest windows against the BRRI page; accessed dates are recorded below.",
+          "Confirm no alternative weed-control option becomes a mandatory task (see each care_reference condition).",
+          "Re-categorise from season_plan_draft to season_plan and record reviewed_by and reviewed_at."
+        ],
+        "source_claims": [
+          {
+            "claim": "Published windows, seedling age, duration and care timing for this variety.",
+            "evidence": [
+              {
+                "url": "https://riceprofile.brri.gov.bd/varieties/2",
+                "accessed_on": "2026-11-01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "brri-season-plan-draft-bd-rice-brri-dhan31-aman-reference-v1",
+      "category": "season_plan_draft",
+      "region_code": "BD",
+      "crop_id": null,
+      "crop_variety_id": null,
+      "source_name": "BRRI Rice Profile — BRRI dhan31",
+      "source_reference": "https://riceprofile.brri.gov.bd/varieties/42",
+      "effective_from": null,
+      "effective_to": null,
+      "review_status": "in_review",
+      "content": {
+        "knowledge_type": "season_plan_draft",
+        "farmer_facing": false,
+        "language": "en",
+        "title": "BRRI dhan31 (Aman) season-plan draft",
+        "crop_name": "Rice",
+        "variety_name": "BRRI dhan31",
+        "season_code": "aman",
+        "published_scope_en": "Generally almost all regions of Bangladesh; high and medium-high land; transplanted Aman. The variety is mildly photoperiod-sensitive.",
+        "source_events": {
+          "seedbed_window": {
+            "start": "06-29",
+            "end": "07-14"
+          },
+          "transplanting_window": {
+            "start": "07-23",
+            "end": "08-14"
+          },
+          "seedling_age_days": {
+            "min": 25,
+            "max": 30
+          },
+          "harvest_window": {
+            "start": "11-09",
+            "end": "11-24"
+          },
+          "reported_life_duration_days": 140,
+          "duration_reference_event": "not_stated"
+        },
+        "care_references": [
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 12,
+              "max": 15
+            },
+            "condition_en": "One manual-weeding option; alternative practices are not cumulative requirements.",
+            "detail_en": "First manual weeding window.",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প; অন্য পদ্ধতিগুলো একসঙ্গে বাধ্যতামূলক নয়।",
+            "detail_bn": "চারা রোপণের ১২–১৫ দিনের মধ্যে হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।"
+          },
+          {
+            "kind": "manual_weeding",
+            "timing_basis": "days_after_transplanting",
+            "day_range": {
+              "min": 30,
+              "max": 35
+            },
+            "condition_en": "Manual-weeding option.",
+            "detail_en": "Second manual weeding window.",
+            "condition_bn": "হাত দিয়ে আগাছা দমনের একটি বিকল্প।",
+            "detail_bn": "চারা রোপণের ৩০–৩৫ দিনের মধ্যে দ্বিতীয়বার হাত দিয়ে আগাছা দমনের প্রকাশিত সময়সীমা।"
+          },
+          {
+            "kind": "supplemental_irrigation",
+            "timing_basis": "observed_conditions",
+            "day_range": null,
+            "condition_en": "Rain is insufficient for timely transplanting, or drought occurs between booting and milk stages.",
+            "detail_en": "Conditional supplemental-irrigation reference; no daily field schedule or water amount is supplied.",
+            "condition_bn": "সময়মতো চারা রোপণের জন্য পর্যাপ্ত বৃষ্টি না হলে, অথবা কাইচথোড় থেকে দুধ অবস্থার মধ্যে অনাবৃষ্টিজনিত খরা দেখা দিলে।",
+            "detail_bn": "শর্তসাপেক্ষ সম্পূরক সেচের তথ্য; প্রতিদিনের সূচি বা জমির পানির পরিমাণ নির্ধারণ করা নেই।"
+          }
+        ],
+        "excluded_ambiguities": [
+          "The variety is mildly photoperiod-sensitive; a simple GDD-only maturity or onset-shift rule is not established.",
+          "This calendar describes transplanted Aman, not wet-seeded establishment.",
+          "No full dated stage schedule, GDD target/cap, or NASA adjustment policy is established.",
+          "Fertilizer line has more nutrient labels than numeric entries; no dose imported."
+        ],
+        "growth_stages": [],
+        "stage_definition_required": true,
+        "review_requirements": [
+          "An agronomist defines growth stages (name, sequence, start_day, end_day); the BRRI source does not.",
+          "Bind crop_id and crop_variety_id (generated when reference data is imported).",
+          "Confirm the planting and harvest windows against the BRRI page; accessed dates are recorded below.",
+          "Confirm no alternative weed-control option becomes a mandatory task (see each care_reference condition).",
+          "Re-categorise from season_plan_draft to season_plan and record reviewed_by and reviewed_at."
+        ],
+        "source_claims": [
+          {
+            "claim": "Published windows, seedling age, duration and care timing for this variety.",
+            "evidence": [
+              {
+                "url": "https://riceprofile.brri.gov.bd/varieties/42",
+                "accessed_on": "2026-11-01"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

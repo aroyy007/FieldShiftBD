@@ -49,7 +49,7 @@ class GeminiApiVerifier:
     def __init__(
         self,
         api_key: str,
-        model: str = "gemini-3.8-flash",
+        model: str = "gemini-3.5-flash",
         timeout_seconds: float = 20.0,
         transport: httpx.BaseTransport | None = None,
     ):

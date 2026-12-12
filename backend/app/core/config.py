@@ -1,3 +1,5 @@
+import os
+
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings
 
@@ -22,13 +24,15 @@ class Settings(BaseSettings):
             )
         return value
 
-    MODULE3_API_BASE_URL: str = "http://127.0.0.1:8000"
+    # Module 6 calls Module 3 over HTTP on this same process, so the default must
+    # follow the port uvicorn actually listens on (PORT), not a fixed 8000.
+    MODULE3_API_BASE_URL: str = f"http://127.0.0.1:{os.environ.get('PORT', '8000')}"
     CORS_ORIGINS: str = "http://localhost:8082,http://127.0.0.1:8082"
     DISEASE_CONFIDENCE_THRESHOLD: float = Field(default=0.70, gt=0, le=1)
     DISEASE_MODEL_WEIGHTS_PATH: str | None = None
     EARTHDATA_TOKEN: SecretStr | None = None
     GEMINI_API_KEY: SecretStr | None = None
-    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash"
     GEMINI_TIMEOUT_SECONDS: float = Field(default=20.0, gt=0, le=60)
     CHALLENGE_CLIMATE_ENABLED: bool = False
     CHALLENGE_ADVISORY_ENABLED: bool = False

@@ -131,6 +131,7 @@ export function FieldScreenHeader({
   const router = useRouter();
   const { width } = useHydrationSafeWindowDimensions();
   return (
+    <View>
     <View style={[styles.header, Platform.OS === 'web' && styles.headerWeb]}>
       <Pressable
         accessibilityRole="button"
@@ -147,6 +148,7 @@ export function FieldScreenHeader({
       <Pressable accessibilityRole="button" accessibilityLabel={actionLabel} onPress={onAction} style={[styles.headerButton, styles.headerAction]}>
         <FieldIcon name={actionIcon} size={22} color={GREEN} />
       </Pressable>
+    </View>
     </View>
   );
 }
