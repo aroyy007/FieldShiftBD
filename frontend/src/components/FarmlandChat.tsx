@@ -1,3 +1,4 @@
+import { InlineMarkdown } from './InlineMarkdown';
 import { ENGLISH_FONT_FAMILY } from '@/theme/fonts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -1061,7 +1062,7 @@ function MessageBubble({
       </View>
       <View style={styles.assistantMessageWrap}>
         <View style={[styles.assistantBubble, compact && styles.assistantBubbleCompact]}>
-          <Text style={[styles.assistantText, compact && styles.assistantTextCompact]}>{message.text}</Text>
+          <InlineMarkdown style={[styles.assistantText, compact && styles.assistantTextCompact]} text={message.text} />
         </View>
         <View style={styles.assistantFooter}>
           <Text style={styles.assistantTimestamp}>{message.timestamp}</Text>

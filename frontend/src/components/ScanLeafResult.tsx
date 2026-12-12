@@ -81,6 +81,7 @@ const TABS: { title: TabName; icon: ScanResultIconName }[] = [
 
 function ScanLeafHeader({ compact, phone, onBack }: { compact: boolean; phone: boolean; onBack: () => void }) {
   return (
+    <View>
     <View style={[styles.header, phone && styles.headerPhone]}>
       <Pressable accessibilityRole="button" accessibilityLabel="Back to farm" onPress={onBack} style={styles.backButton} hitSlop={8}>
         <ScanResultIcon name="back" size={21} color={INK} />
@@ -91,6 +92,7 @@ function ScanLeafHeader({ compact, phone, onBack }: { compact: boolean; phone: b
           Detect likely crop problems from a plant photo.
         </Text>
       </View>
+    </View>
     </View>
   );
 }

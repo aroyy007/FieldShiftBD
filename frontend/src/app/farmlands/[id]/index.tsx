@@ -5,11 +5,11 @@ import { useHydrationSafeWindowDimensions } from '../../../hooks/useHydrationSaf
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Href, useLocalSearchParams, useRouter } from 'expo-router';
 import { DashboardIcon } from '../../../components/dashboard-icons';
-import { BrandPlantIcon } from '../../../components/icons';
 import { FarmBottomNavigation, FarmChromeIcon } from '../../../components/farmland-mobile-ui';
 import { FarmProfileIcon, FarmProfileIconName } from '../../../components/farm-profile-icons';
 import { FieldIcon } from '../../../components/field-screen-ui';
 import { useAppContext } from '../../../context/AppProvider';
+import { FieldConditionsCard } from '../../../components/FieldConditionsCard';
 import { apiRequest } from '../../../services/api-client';
 
 const PAPER = '#fffdf7';
@@ -34,7 +34,8 @@ function formatCheckinDate(value: string | undefined): string {
 export default function FarmOverview() {
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const farmId = Array.isArray(params.id) ? params.id[0] : params.id;
-  const { farmlands } = useAppContext();
+  const { farmlands, profile, user } = useAppContext();
+  const bn = profile?.preferred_language === 'bn';
   const farm = farmlands.find(item => item.id === farmId);
   const router = useRouter();
   const { width } = useHydrationSafeWindowDimensions();
@@ -63,28 +64,26 @@ export default function FarmOverview() {
   return (
     <SafeAreaView style={styles.safe} edges={['bottom', 'left', 'right']}>
       <View style={styles.frame}>
-        <View style={[styles.brandHeader, compact && styles.brandHeaderCompact]}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Back to farmlands" onPress={() => router.replace('/farmlands' as Href)} style={styles.headerBack}>
-            <FarmChromeIcon name="back" size={22} color={GREEN} />
-          </Pressable>
-          <BrandPlantIcon size={compact ? 31 : 37} />
-          <View style={styles.brandCopy}>
-            <Text numberOfLines={1} style={[styles.brandName, compact && styles.brandNameCompact]}>FieldShift BD</Text>
-            <Text numberOfLines={1} style={styles.brandSubtitle}>AI Farmer Assistant</Text>
+        <View style={styles.greetBar}>
+          <View style={styles.sceneTop}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Back to farmlands" onPress={() => router.replace('/farmlands' as Href)} style={styles.sceneRound}>
+              <FarmChromeIcon name="back" size={22} color={GREEN} />
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => router.push('/farmlands/profile-setup' as Href)} style={styles.sceneUser}>
+              <ImageBackground source={require('../../../../assets/images/landing-farmer.png')} resizeMode="cover" style={styles.sceneAvatar} imageStyle={styles.avatarImageAsset} />
+              <View>
+                <Text style={styles.sceneHi}>{bn ? 'স্বাগতম' : 'Hi, welcome back'}</Text>
+                <Text numberOfLines={1} style={styles.sceneName}>{user?.name ?? 'FieldShift BD'}</Text>
+              </View>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open alerts" onPress={() => go('alerts')} style={styles.sceneRound}>
+              <DashboardIcon name="bell" size={24} color={GREEN} />
+            </Pressable>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Open alerts" onPress={() => go('alerts')} style={styles.bellButton}>
-            <DashboardIcon name="bell" size={25} color={GREEN} />
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => router.push('/farmlands/profile-setup' as Href)} style={styles.avatarButton}>
-            <ImageBackground source={require('../../../../assets/images/landing-farmer.png')} resizeMode="cover" style={styles.avatarImage} imageStyle={styles.avatarImageAsset} />
-          </Pressable>
         </View>
 
         <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, compact && styles.contentCompact]} showsVerticalScrollIndicator={false}>
-          <View style={styles.pageHeading}>
-            <Text style={[styles.pageTitle, compact && styles.pageTitleCompact]}>Farm Overview</Text>
-            <Text style={styles.pageSubtitle}>Your farm’s current state, tasks, weather and health at a glance.</Text>
-          </View>
+          <Text style={[styles.pageTitle, compact && styles.pageTitleCompact]}>{farm.name}</Text>
 
           <Pressable accessibilityRole="button" accessibilityLabel="View season plan" onPress={() => go('season-plan')} style={styles.cropCard}>
             <ImageBackground source={require('../../../../assets/images/verification-rice-field.png')} resizeMode="cover" style={[styles.cropPhoto, narrow && styles.cropPhotoNarrow]} imageStyle={styles.cropPhotoAsset}>
@@ -113,6 +112,21 @@ export default function FarmOverview() {
               </View>
             </View>
           </Pressable>
+
+          <View style={styles.quickGrid}>
+            {([
+              ['bulb', bn ? 'ফসল পরামর্শ' : 'Crop Advisor', bn ? 'কী চাষ করবেন' : 'What to grow', 'crop-advisor'],
+              ['scan', bn ? 'পাতা স্ক্যান' : 'Scan leaf', bn ? 'রোগ শনাক্ত' : 'Spot problems', 'crop-health'],
+              ['assistant', bn ? 'সহকারীকে জিজ্ঞাসা' : 'Ask assistant', bn ? 'যেকোনো প্রশ্ন' : 'Any question', 'chat'],
+              ['calendar', bn ? 'মাঠ পরিদর্শন' : 'Field check-in', bn ? 'আজকের অবস্থা' : "Today's record", 'check-ins'],
+            ] as const).map(([icon, title, note, route]) => (
+              <Pressable key={route} accessibilityRole="button" accessibilityLabel={title} onPress={() => go(route)} style={({ pressed }) => [styles.quickTile, pressed && { opacity: 0.85 }]}>
+                <View style={styles.quickIcon}><DashboardIcon name={icon} size={24} color="#E87A0B" /></View>
+                <Text numberOfLines={1} style={styles.quickTitle}>{title}</Text>
+                <Text numberOfLines={1} style={styles.quickNote}>{note}</Text>
+              </Pressable>
+            ))}
+          </View>
 
           <View style={styles.sectionCard}>
             <View style={styles.sectionHeading}>
@@ -171,6 +185,8 @@ export default function FarmOverview() {
               </View>
             </ImageBackground>
           </Pressable>
+
+          <FieldConditionsCard farmId={farmId} bn={bn} />
 
           {openProblems[0] ? <Pressable accessibilityRole="button" onPress={() => go('problems')} style={styles.issueCard}>
             <View style={styles.issueImage}><DashboardIcon name="warning" size={24} color="#e34b1d" /></View>
@@ -240,18 +256,30 @@ const styles = StyleSheet.create({
   avatarButton: { width: 38, height: 38, flexShrink: 0, overflow: 'hidden', borderRadius: 21, borderWidth: 1, borderColor: '#e9e6dc' },
   avatarImage: { width: 38, height: 38, flexShrink: 0, overflow: 'hidden', borderRadius: 21 },
   avatarImageAsset: { width: '100%', height: '100%', borderRadius: 21 },
+  greetBar: { marginHorizontal: 12, marginTop: 8, paddingBottom: 12, borderRadius: 24, backgroundColor: '#07543a' },
+  sceneTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12, paddingTop: 10 },
+  sceneRound: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.94)' },
+  sceneUser: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  sceneAvatar: { flexShrink: 0, width: 40, height: 40, overflow: 'hidden', borderRadius: 20, borderWidth: 2, borderColor: '#ffffff' },
+  sceneHi: { color: '#ffffff', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 11, lineHeight: 14 },
+  sceneName: { color: '#ffffff', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 16, lineHeight: 20, fontWeight: '700' },
+  quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  quickTile: { flexBasis: '48%', flexGrow: 1, padding: 12, gap: 2, borderRadius: 20, backgroundColor: '#FFF4E3' },
+  quickIcon: { width: 40, height: 40, marginBottom: 6, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: '#FFFFFF' },
+  quickTitle: { color: '#17303A', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 15, lineHeight: 19, fontWeight: '700' },
+  quickNote: { color: '#6B5B45', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 12, lineHeight: 15 },
   scroll: { flex: 1, minHeight: 0 },
   content: { paddingHorizontal: 12, paddingTop: 6, paddingBottom: 4, gap: 4 },
-  contentCompact: { paddingHorizontal: 9, gap: 6 },
+  contentCompact: { paddingHorizontal: 12, gap: 10 },
   pageHeading: { paddingHorizontal: 3, marginBottom: 1 },
   pageTitle: { color: '#09372e', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 28, lineHeight: 33, fontWeight: '700', letterSpacing: -0.6 },
   pageTitleCompact: { fontSize: 25, lineHeight: 30 },
   pageSubtitle: { color: '#7085a3', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 12.4, lineHeight: 16 },
-  cropCard: { overflow: 'hidden', borderRadius: 15, borderWidth: 1, borderColor: '#f0ede5', backgroundColor: '#fffefa', boxShadow: '0px 2px 8px rgba(30, 54, 37, 0.07)', elevation: 1 },
-  cropPhoto: { height: 117, justifyContent: 'center' },
-  cropPhotoNarrow: { height: 132 },
+  cropCard: { overflow: 'hidden', borderRadius: 24, borderWidth: 1, borderColor: '#f0ede5', backgroundColor: '#fffefa', boxShadow: '0px 2px 8px rgba(30, 54, 37, 0.07)', elevation: 1 },
+  cropPhoto: { height: 150, justifyContent: 'center' },
+  cropPhotoNarrow: { height: 168 },
   cropPhotoAsset: { width: '100%', height: '100%' },
-  cropGradient: { ...StyleSheet.absoluteFill, width: '56%', paddingLeft: 9, paddingVertical: 7, justifyContent: 'center', borderTopRightRadius: 38, borderBottomRightRadius: 38, backgroundColor: 'rgba(255,253,247,0.96)' },
+  cropGradient: { ...StyleSheet.absoluteFill, width: '66%', paddingLeft: 9, paddingVertical: 7, justifyContent: 'center', borderTopRightRadius: 38, borderBottomRightRadius: 38, backgroundColor: 'rgba(255,253,247,0.96)' },
   cropGradientNarrow: { width: '72%' },
   cropEyebrow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   miniLeaf: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center', borderRadius: 11, backgroundColor: 'rgba(234,242,226,0.92)' },
@@ -276,7 +304,7 @@ const styles = StyleSheet.create({
   progressLabel: { marginTop: 3, color: '#637a99', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 9.7, lineHeight: 12 },
   progressLabelCurrent: { color: '#143b30', fontWeight: '700', alignSelf: 'center' },
   progressLabelCompact: { fontSize: 8.5 },
-  sectionCard: { paddingHorizontal: 8, paddingTop: 5, paddingBottom: 5, borderRadius: 15, borderWidth: 1, borderColor: '#f0eee6', backgroundColor: '#fffefa', boxShadow: '0px 2px 8px rgba(30, 54, 37, 0.06)', elevation: 1 },
+  sectionCard: { paddingHorizontal: 12, paddingTop: 10, paddingBottom: 10, borderRadius: 22, borderWidth: 1, borderColor: '#f0eee6', backgroundColor: '#fffefa', boxShadow: '0px 2px 8px rgba(30, 54, 37, 0.06)', elevation: 1 },
   sectionHeading: { minHeight: 23, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 5 },
   headingLead: { flexDirection: 'row', alignItems: 'center', gap: 7, minWidth: 0 },
   sectionTitle: { color: '#112349', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 17, lineHeight: 21, fontWeight: '700', letterSpacing: -0.25 },
@@ -284,15 +312,15 @@ const styles = StyleSheet.create({
   viewDetails: { flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 0 },
   viewDetailsText: { color: '#627b9b', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 9.7, lineHeight: 12 },
   resourceSummary: { marginTop: 5, color: '#52677a', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 11, lineHeight: 15 },
-  detailsGrid: { marginTop: 4, flexDirection: 'row', gap: 4 },
+  detailsGrid: { marginTop: 8, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   detailsGridCompact: { flexWrap: 'wrap' },
-  detailTile: { flex: 1, minWidth: 0, height: 42, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#f0eee6', borderRadius: 11, backgroundColor: '#fffefa' },
+  detailTile: { flexBasis: '47%', flexGrow: 1, minWidth: 0, minHeight: 52, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#f0eee6', borderRadius: 11, backgroundColor: '#fffefa' },
   detailTileCompact: { flexBasis: '48%', height: 52 },
   detailIcon: { width: 30, height: 30, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: '#eaf2e5' },
   detailIconCompact: { width: 34, height: 34 },
   detailCopy: { flex: 1, minWidth: 0 },
-  detailTitle: { color: '#183350', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 8.6, lineHeight: 10.5, fontWeight: '600' },
-  detailValue: { color: '#647b98', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 9.3, lineHeight: 11 },
+  detailTitle: { color: '#183350', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 12, lineHeight: 15, fontWeight: '600' },
+  detailValue: { color: '#52677a', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 13, lineHeight: 16 },
   inlineLink: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   todayCount: { color: '#203b56', fontFamily: ENGLISH_FONT_FAMILY, fontSize: 10.2, lineHeight: 13 },
   taskRows: { marginTop: 4, gap: 4 },

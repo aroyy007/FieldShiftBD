@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/assets/images/icon.png" alt="FieldShift BD" width="96" />
+  <img src="docs/banner/fieldshift-banner.gif" alt="FieldShift BD: NASA farm data, in a farmer's own language" width="100%" />
 </p>
 
 <h1 align="center">FieldShift BD</h1>
@@ -201,3 +201,4 @@ Source code and documentation are licensed under [Apache-2.0](LICENSE). Third-pa
 - NASA POWER, GPM IMERG, SRTM: NASA open data (use does not imply NASA endorsement)
 - BARC Agri-Advisory Portal and BRRI publications: reproduced with source acknowledgement
 - District boundaries: geoBoundaries (BBS, OCHA ROAP), CC BY 3.0 IGO
+

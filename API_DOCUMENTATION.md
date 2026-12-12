@@ -195,8 +195,9 @@ No account needed.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
-| GET | `/weather/assessment/{farmland_id}` | ✓ | Alerts that change what the farmer should do (heavy rain, heat, wind, rain probability), from the Open-Meteo 7-day forecast and the last 30 days of NASA POWER. Also lists suppressed events and each provider's state. Needs farm coordinates (`422` otherwise) |
+| GET | `/weather/assessment/{farmland_id}` | ✓ | Alerts that change what the farmer should do (heavy rain, heat, wind, rain probability), from the Open-Meteo 7-day forecast and the last 30 days of NASA POWER. Also lists suppressed events and each provider's state. Uses the saved pin, else the district centre; `422` only if neither exists |
 | GET | `/weather/raw/{farmland_id}` | ✓ | The raw provider payloads |
+| GET | `/weather/field-conditions/{farmland_id}` | ✓ | Soil wetness (NASA POWER GEOS model, ~55×64 km, not SMAP) and NDVI (NASA MODIS MOD13Q1, 250 m, cloud-screened) with trend and EN/BN scale notes. Uses the saved pin, else the district centre (`location_basis`). Each source is `{state: available/unavailable}` so one outage never hides the other. Slow (up to ~40 s). Context only: does not change alerts or rotation |
 | GET | `/weather/assessment/{farmland_id}/demo` | – | Offline demo with mock weather. Query: `rain_mm`, `with_irrigation_task` |
 
 Alert thresholds are demo values pending agronomist review (`app/services/weather_thresholds.py`).

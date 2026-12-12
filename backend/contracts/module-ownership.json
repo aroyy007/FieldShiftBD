@@ -502,6 +502,10 @@
         },
         {
           "method": "get",
+          "path": "/weather/field-conditions/{farmland_id}"
+        },
+        {
+          "method": "get",
           "path": "/weather/raw/{farmland_id}"
         }
       ],

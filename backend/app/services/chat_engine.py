@@ -409,7 +409,11 @@ def generate_gemini_reply(
         "systemInstruction": {"parts": [{"text": prompt_system}]},
         "generationConfig": {
             "temperature": 0.3,
-            "maxOutputTokens": 600,
+            # Thinking tokens count against maxOutputTokens; without a minimal
+            # thinking level a Gemini 3.x model spends the whole budget thinking
+            # and returns a cut-off answer.
+            "maxOutputTokens": 1024,
+            "thinkingConfig": {"thinkingLevel": "minimal"},
         },
     }
 
@@ -427,9 +431,7 @@ def generate_gemini_reply(
                 data = resp.json()
                 candidates = data.get("candidates", [])
                 if candidates:
-                    parts = candidates[0].get("content", {}).get("parts", [])
-                    if parts and "text" in parts[0]:
-                        return parts[0]["text"].strip()
+                    return _gemini_reply_text(candidates[0])
             else:
                 logger.warning(
                     "Gemini API returned status %s for model %s",
@@ -441,6 +443,18 @@ def generate_gemini_reply(
     except Exception:
         logger.exception("Unexpected error calling Gemini API")
     return None
+
+
+def _gemini_reply_text(candidate: dict[str, Any]) -> str | None:
+    """Join the answer parts (never thought summaries); None when it was cut off."""
+    if candidate.get("finishReason") not in (None, "STOP"):
+        logger.warning("Gemini reply discarded: finishReason=%s", candidate.get("finishReason"))
+        return None
+    parts = candidate.get("content", {}).get("parts", [])
+    text = "".join(
+        part["text"] for part in parts if isinstance(part.get("text"), str) and not part.get("thought")
+    ).strip()
+    return text or None
 
 
 def generate_fallback_reply(intent: ChatIntent, ctx: AggregatedFarmContext, message_text: str) -> str:

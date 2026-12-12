@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: PAPER },
   screen: { flex: 1, backgroundColor: PAPER },
   content: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 18, gap: 10 },
-  card: { paddingHorizontal: 10, paddingTop: 8, paddingBottom: 6, borderRadius: 15, backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  card: { paddingHorizontal: 10, paddingTop: 8, paddingBottom: 6, borderRadius: 21, backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   cardTitle: { marginBottom: 4, color: INK, fontFamily: ENGLISH_FONT_FAMILY, fontSize: 18, lineHeight: 23, fontWeight: '700' },
   formRow: { minHeight: 42, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: 1, borderBottomColor: '#eeece5' },
   multilineRow: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: 1, borderBottomColor: '#eeece5' },

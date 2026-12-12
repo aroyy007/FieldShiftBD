@@ -85,9 +85,7 @@ export default function AddFarmland() {
     }).catch(() => {
       if (active) {
         setCropCatalogLoading(false);
-        setCropCatalogError(bn
-          ? 'ফসলের তালিকা এখন লোড হয়নি। আগের ফসল না জানলে ফাঁকা রাখুন; পরে যোগ করা যাবে।'
-          : 'Crop choices did not load. Leave this blank if unsure; you can add it later.');
+        setCropCatalogError('Crop choices did not load. Leave this blank if unsure; you can add it later.');
       }
     });
     return () => { active = false; };
@@ -288,23 +286,21 @@ export default function AddFarmland() {
             {renderSelectRow('water', 'Water source', 'waterSource')}
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${bn ? 'আগের ফসল' : 'Previous crop'}: ${selectedPreviousCrop ? (bn ? selectedPreviousCrop.name_bn ?? selectedPreviousCrop.name : selectedPreviousCrop.name) : cropCatalogLoading ? (bn ? 'তালিকা লোড হচ্ছে' : 'Loading crop list') : bn ? 'জানা নেই' : 'Not recorded'}`}
+              accessibilityLabel={`${'Previous crop'}: ${selectedPreviousCrop ? (bn ? selectedPreviousCrop.name_bn ?? selectedPreviousCrop.name : selectedPreviousCrop.name) : cropCatalogLoading ? ('Loading crop list') : 'Not recorded'}`}
               disabled={cropCatalogLoading}
               onPress={() => { setError(''); setCropPickerOpen(true); }}
               style={[styles.formRow, cropCatalogLoading && styles.savingButton]}
             >
               <View style={styles.rowIcon}><FarmProfileIcon name="leaf" size={20} color={GREEN} /></View>
-              <Text style={[styles.rowLabel, { width: labelWidth }]} numberOfLines={1}>{bn ? 'আগের ফসল' : 'Previous crop'}</Text>
+              <Text style={[styles.rowLabel, { width: labelWidth }]} numberOfLines={1}>{'Previous crop'}</Text>
               <View style={styles.rowValue}>
                 <Text numberOfLines={1} style={[styles.valueText, !previousCrop && styles.placeholderText]}>
-                  {selectedPreviousCrop ? (bn ? selectedPreviousCrop.name_bn ?? selectedPreviousCrop.name : selectedPreviousCrop.name) : cropCatalogLoading ? (bn ? 'তালিকা লোড হচ্ছে…' : 'Loading…') : bn ? 'জানা নেই' : 'Not recorded'}
+                  {selectedPreviousCrop ? (bn ? selectedPreviousCrop.name_bn ?? selectedPreviousCrop.name : selectedPreviousCrop.name) : cropCatalogLoading ? ('Loading…') : 'Not recorded'}
                 </Text>
                 <FarmChromeIcon name="chevron" size={16} color={MUTED} />
               </View>
             </Pressable>
-            <Text style={styles.helpText}>{bn
-              ? 'শুধু আগের মৌসুমের ফসল জানান। এটি আপনার দেওয়া তথ্য; যাচাইকৃত ফসলের ইতিহাস নয়।'
-              : 'Optional. This is farmer-reported information, not verified season history. Leave blank if unsure.'}</Text>
+            <Text style={styles.helpText}>{'Optional. This is farmer-reported information, not verified season history. Leave blank if unsure.'}</Text>
             {renderTextRow('coins', 'Budget (BDT)', budgetText, value => { setBudgetText(value); setError(''); }, true)}
             <View style={styles.multilineRow}>
               <View style={styles.rowIcon}><FarmProfileIcon name="field" size={20} color={GREEN} /></View>
@@ -367,7 +363,7 @@ export default function AddFarmland() {
         />
         <OptionPickerModal
           visible={cropPickerOpen}
-          title={bn ? 'আগের মৌসুমের ফসল' : 'Crop from the previous season'}
+          title={'Crop from the previous season'}
           options={cropOptions}
           selected={previousCrop}
           allowClear
@@ -406,7 +402,7 @@ const styles = StyleSheet.create({
   photoDescription: { color: MUTED, fontSize: 11, lineHeight: 14, marginTop: 1 },
   uploadButton: { height: 31, minWidth: 112, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 10, marginTop: 7, borderRadius: 10, backgroundColor: '#e9f0e3' },
   uploadText: { color: GREEN, fontSize: 11, fontWeight: '600' },
-  groupCard: { paddingHorizontal: 9, paddingTop: 6, paddingBottom: 5, borderRadius: 14, backgroundColor: '#fffefa', borderWidth: 1, borderColor: '#eeece3' },
+  groupCard: { paddingHorizontal: 9, paddingTop: 6, paddingBottom: 5, borderRadius: 20, backgroundColor: '#fffefa', boxShadow: '0px 4px 14px rgba(23, 48, 58, 0.08)' },
   groupTitle: { marginBottom: 2, color: INK, fontFamily: ENGLISH_FONT_FAMILY, fontSize: 18, lineHeight: 23, fontWeight: '700' },
   formRow: { minHeight: 31, flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1, borderBottomColor: '#eeece5' },
   multilineRow: { minHeight: 51, flexDirection: 'row', alignItems: 'center', gap: 6, borderBottomWidth: 1, borderBottomColor: '#eeece5' },

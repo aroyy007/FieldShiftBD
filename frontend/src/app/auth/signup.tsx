@@ -10,6 +10,7 @@ import {
   View
 } from 'react-native';
 import { useHydrationSafeWindowDimensions } from '../../hooks/useHydrationSafeWindowDimensions';
+import { FarmScene } from '../../components/farm-scene';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Href, useRouter } from 'expo-router';
 import {
@@ -108,6 +109,7 @@ export default function Signup() {
           </View>
         </View>
 
+        <View style={{ borderRadius: 24, overflow: 'hidden', marginTop: 8, marginBottom: 12 }}><FarmScene variant="banner" /></View>
         <View style={styles.intro}>
           <Text
             accessibilityRole="header"

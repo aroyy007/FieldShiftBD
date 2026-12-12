@@ -5,7 +5,8 @@ WORKDIR /app
 
 # Package index requests can be slow or briefly unavailable during image builds.
 ENV PIP_DEFAULT_TIMEOUT=120 \
-    PIP_RETRIES=10
+    PIP_RETRIES=10 \
+    PORT=8000
 
 COPY requirements.txt requirements-ml.txt ./
 RUN pip install --no-cache-dir -r requirements.txt \
@@ -17,4 +18,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "alembic upgrade head && (python -m scripts.import_reference_data || echo 'reference import reported conflicts; continuing') && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
